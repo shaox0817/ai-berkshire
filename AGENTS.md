@@ -11,10 +11,18 @@ validation tools. Keep compatibility with both Claude Code and Codex users.
   marked and no same-named `skills/*.md` source exists.
 - `codex-prompts/*.md`: generated Codex custom prompts for slash-command
   style entry points. These are a compatibility layer; skills remain preferred.
+- `.workbuddy/skills/<name>/SKILL.md`: WorkBuddy skill packages generated from
+  `skills/*.md`, plus the Codex-only hand-written package adapted from
+  `codex-skills/`. `description` fields are curated inside the generator because
+  WorkBuddy selects skills by description (must state what it does AND when to
+  use it).
 - `tools/*.py`: shared financial validation and data tools used by both systems.
 - `reports/`: research outputs. Do not rewrite unrelated reports while changing
   tooling or skills.
 - `scripts/sync-codex-skills.py`: regenerates Codex skills from `skills/*.md`.
+- `scripts/sync-workbuddy-skills.py`: regenerates WorkBuddy skills from
+  `skills/*.md`. Supports `--check`, and `--dest` for alternate targets
+  (e.g. `--dest ~/.workbuddy/skills` for user-level installs).
 - `scripts/install-codex-skills.sh` / `scripts/install-codex-skills.bat`:
   installs Codex skills locally.
 - `scripts/install-codex-prompts.sh` / `scripts/install-codex-prompts.bat`:
@@ -27,6 +35,8 @@ validation tools. Keep compatibility with both Claude Code and Codex users.
 - Treat `skills/*.md` as the canonical workflow source.
 - After changing any file in `skills/`, run:
   `python3 scripts/sync-codex-skills.py`
+- After changing any file in `skills/`, also run:
+  `python3 scripts/sync-workbuddy-skills.py`
 - If slash prompt compatibility is needed, also run:
   `python3 scripts/sync-codex-prompts.py`
 - Do not manually edit generated `codex-skills/*/SKILL.md` unless also updating

@@ -16,17 +16,22 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 from decimal import Decimal, ROUND_HALF_EVEN
 
 _TIMEOUT = 15
 
+# curl 定位：优先环境变量 CURL，其次 PATH（Windows 上不存在 /usr/bin/curl，
+# 需落到 curl.exe），最后退回类 Unix 的默认路径。
+_CURL = os.environ.get("CURL") or shutil.which("curl") or "/usr/bin/curl"
+
 
 def _curl(url):
     """用 curl --noproxy 直连，绕过系统代理。"""
     result = subprocess.run(
-        ["/usr/bin/curl", "-s", "--noproxy", "*",
+        [_CURL, "-s", "--noproxy", "*",
          "-H", "User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
          url],
         capture_output=True, timeout=_TIMEOUT,
